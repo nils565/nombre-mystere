@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Algo>
+  <description texte="" courant="DEBUT_ALGORITHME"/>
+  <extension extnom="inactif"/>
+  <fonction fctcode="" fctetat="inactif"/>
+  <F2 F2defaut="" F2lignes="" F2etat="inactif" F2para=""/>
+  <repere repetat="inactif" repcode="-10#10#-10#10#2#2"/>
+  <item algoitem="VARIABLES" code="100#declarationsvariables">
+    <item algoitem="secret EST_DU_TYPE NOMBRE" code="1#NOMBRE#secret"/>
+    <item algoitem="proposition EST_DU_TYPE NOMBRE" code="1#NOMBRE#proposition"/>
+  </item>
+  <item algoitem="DEBUT_ALGORITHME" code="101#debutalgo">
+    <item algoitem="secret PREND_LA_VALEUR ALGOBOX_ALEA_ENT(1,100)" code="5#secret#ALGOBOX_ALEA_ENT(1,100)#pasliste"/>
+    <item algoitem='AFFICHER "Devinez le nombre secret entre 1 et 100"' code="4#Devinez le nombre secret entre 1 et 100#1"/>
+    <item algoitem='AFFICHER "Votre proposition :"' code="4#Votre proposition :#0"/>
+    <item algoitem="LIRE proposition" code="2#proposition#pasliste"/>
+    <item algoitem="AFFICHER proposition" code="3#proposition#1#pasliste"/>
+    <item algoitem="SI (proposition&lt;secret) ALORS" code="6#proposition&lt;secret">
+      <item algoitem="DEBUT_SI" code="7#debutsi"/>
+      <item algoitem="AFFICHER &quot;C'est plus grand&quot;" code="4#C'est plus grand#1"/>
+      <item algoitem="FIN_SI" code="8#finsi"/>
+    </item>
+    <item algoitem="SI (proposition&gt;secret) ALORS" code="6#proposition&gt;secret">
+      <item algoitem="DEBUT_SI" code="7#debutsi"/>
+      <item algoitem="AFFICHER &quot;C'est plus petit&quot;" code="4#C'est plus petit#1"/>
+      <item algoitem="FIN_SI" code="8#finsi"/>
+    </item>
+    <item algoitem="SI (proposition==secret) ALORS" code="6#proposition==secret">
+      <item algoitem="DEBUT_SI" code="7#debutsi"/>
+      <item algoitem='AFFICHER "Bravo, vous avez trouve !"' code="4#Bravo, vous avez trouve !#1"/>
+      <item algoitem="FIN_SI" code="8#finsi"/>
+    </item>
+  </item>
+  <item algoitem="FIN_ALGORITHME" code="102#finalgo"/>
+</Algo>
