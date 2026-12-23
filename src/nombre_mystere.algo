@@ -10,13 +10,15 @@
     <item algoitem="proposition EST_DU_TYPE NOMBRE" code="1#NOMBRE#proposition"/>
     <item algoitem="essais EST_DU_TYPE NOMBRE" code="1#NOMBRE#essais"/>
     <item algoitem="trouve EST_DU_TYPE NOMBRE" code="1#NOMBRE#trouve"/>
+    <item algoitem="maximum EST_DU_TYPE NOMBRE" code="1#NOMBRE#maximum"/>
   </item>
   <item algoitem="DEBUT_ALGORITHME" code="101#debutalgo">
     <item algoitem="secret PREND_LA_VALEUR ALGOBOX_ALEA_ENT(1,100)" code="5#secret#ALGOBOX_ALEA_ENT(1,100)#pasliste"/>
+    <item algoitem="maximum PREND_LA_VALEUR 10" code="5#maximum#10#pasliste"/>
     <item algoitem="essais PREND_LA_VALEUR 0" code="5#essais#0#pasliste"/>
     <item algoitem="trouve PREND_LA_VALEUR 0" code="5#trouve#0#pasliste"/>
     <item algoitem='AFFICHER "Devinez le nombre secret entre 1 et 100"' code="4#Devinez le nombre secret entre 1 et 100#1"/>
-    <item algoitem="TANT_QUE (trouve==0) FAIRE" code="15#trouve==0">
+    <item algoitem="TANT_QUE (trouve==0 ET essais&lt;maximum) FAIRE" code="15#trouve==0 ET essais&lt;maximum">
       <item algoitem="DEBUT_TANT_QUE" code="16#debuttantque"/>
       <item algoitem='AFFICHER "Votre proposition :"' code="4#Votre proposition :#0"/>
       <item algoitem="LIRE proposition" code="2#proposition#pasliste"/>
@@ -42,6 +44,12 @@
     </item>
     <item algoitem="AFFICHER &quot;Nombre d'essais : &quot;" code="4#Nombre d'essais : #0"/>
     <item algoitem="AFFICHER essais" code="3#essais#1#pasliste"/>
+    <item algoitem="SI (trouve==0) ALORS" code="6#trouve==0">
+      <item algoitem="DEBUT_SI" code="7#debutsi"/>
+      <item algoitem='AFFICHER "Perdu ! Le nombre secret etait : "' code="4#Perdu ! Le nombre secret etait : #0"/>
+      <item algoitem="AFFICHER secret" code="3#secret#1#pasliste"/>
+      <item algoitem="FIN_SI" code="8#finsi"/>
+    </item>
   </item>
   <item algoitem="FIN_ALGORITHME" code="102#finalgo"/>
 </Algo>
