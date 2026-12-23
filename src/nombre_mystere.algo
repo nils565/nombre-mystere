@@ -22,6 +22,12 @@
       <item algoitem="DEBUT_TANT_QUE" code="16#debuttantque"/>
       <item algoitem='AFFICHER "Votre proposition :"' code="4#Votre proposition :#0"/>
       <item algoitem="LIRE proposition" code="2#proposition#pasliste"/>
+      <item algoitem="TANT_QUE (proposition&lt;1 OU proposition&gt;100 OU proposition!=floor(proposition)) FAIRE" code="15#proposition&lt;1 OU proposition&gt;100 OU proposition!=floor(proposition)">
+        <item algoitem="DEBUT_TANT_QUE" code="16#debuttantque"/>
+        <item algoitem='AFFICHER "Saisie refusee : entrez un entier entre 1 et 100"' code="4#Saisie refusee : entrez un entier entre 1 et 100#1"/>
+        <item algoitem="LIRE proposition" code="2#proposition#pasliste"/>
+        <item algoitem="FIN_TANT_QUE" code="17#fintantque"/>
+      </item>
       <item algoitem="AFFICHER proposition" code="3#proposition#1#pasliste"/>
       <item algoitem="essais PREND_LA_VALEUR essais+1" code="5#essais#essais+1#pasliste"/>
       <item algoitem="SI (proposition&lt;secret) ALORS" code="6#proposition&lt;secret">
